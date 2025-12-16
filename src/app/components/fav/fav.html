@@ -1,0 +1,17 @@
+@if (myFavMusics(); as favMusics) { @for(dish of favMusics; track dish.product){
+
+<div>
+  <img [src]="dish.product.image" alt="" />
+  <h2>{{ dish.product.name }}</h2>
+  <p>{{ dish.price }}</p>
+
+  <!-- 
+  <button (click)="deleteMusic(dishObj.id)">delete</button>
+
+  <button (click)="goToDetails(dishObj.id)">See details</button> -->
+</div>
+} @empty {
+<h4>no musics</h4>
+} } @else {
+<h4>Loading....</h4>
+}

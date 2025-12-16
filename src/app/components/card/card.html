@@ -1,0 +1,14 @@
+<div  [class.fav]="isInAll">
+    <img [src]="dishObj.image" alt="">
+    <h2>{{dishObj.name | uppercase}}</h2>
+    <p>{{dishObj.price }}</p>
+
+    @if (isInAll) {
+        <button (click)="addToFav({quantity: 1, price: dishObj.price, productId: dishObj.id, })">Add to fav</button>
+    }
+    @else {
+        <button (click)="deleteMusic(dishObj.id)">delete</button>
+    }
+
+    <button (click)="goToDetails(dishObj.id)">See details</button>
+</div>

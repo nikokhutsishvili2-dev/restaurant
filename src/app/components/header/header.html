@@ -1,0 +1,24 @@
+<header>
+  <a routerLink="/">
+    <h2>Logo</h2>
+  </a>
+
+  <nav [class.open]="menuOpen()">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="all" routerLinkActive="active">Details</a>
+    <a routerLink="fav" routerLinkActive="active">Cart</a>
+
+    @if (auth.isLoggedIn()){
+
+        <a routerLink="profile" routerLinkActive="active">Profile</a>
+        <button routerLink="profile" (click)="auth.logOut()" routerLinkActive="active">Log out</button>
+
+    } @else {
+
+        <a routerLink="login" routerLinkActive="active">Log in</a>
+        <a routerLink="register" routerLinkActive="active">Sign up</a>
+    }
+  </nav>
+
+  <button class="burger-btn" (click)="toggleMenu()">|||</button>
+</header>

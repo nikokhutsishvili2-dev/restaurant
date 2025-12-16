@@ -1,0 +1,23 @@
+<!-- Search Input -->
+<div class="search-wrapper">
+  <input type="text" placeholder="Search music by title..." [(ngModel)]="searchText" class="search-input" />
+</div>
+
+
+<!-- Your already existing template logic -->
+@if (filteredMusics(); as allMusics) {
+
+
+<div class="container">
+  @for (dish of allMusics; track dish.id) {
+  <app-card [dishObj]="dish" [isInAll]="true">
+  </app-card>
+  }
+
+  @empty {
+  <h4>No musics found</h4>
+  }
+</div>
+} @else {
+<h4>Loading…</h4>
+}
